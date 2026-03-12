@@ -231,7 +231,7 @@ public class WeChatLoginController {
     }
 
     /**
-     * 更新用户基本信息
+     * 更新用户基本信息 (昵称、头像)
      */
     @PostMapping("/update/info")
     @Operation(summary = "更新用户信息")
@@ -249,7 +249,7 @@ public class WeChatLoginController {
             if (updateUser.getNickname() != null) {
                 user.setNickname(updateUser.getNickname());
             }
-            if (updateUser.getAvatar() != null) {
+            if (updateUser.getAvatar() != null && !updateUser.getAvatar().isEmpty()) {
                 user.setAvatar(updateUser.getAvatar());
             }
             if (updateUser.getGender() != null) {
@@ -257,6 +257,7 @@ public class WeChatLoginController {
             }
 
             userService.update(user);
+            log.info("用户 {} 更新信息成功", userId);
             return Result.success("更新成功", null);
 
         } catch (Exception e) {
