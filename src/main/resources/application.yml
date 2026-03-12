@@ -58,3 +58,10 @@ springdoc:
 logging:
   level:
     com.miniapp: debug
+  file:
+    name: logs/miniapp.log
+    max-size: 10MB
+    max-history: 30
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"

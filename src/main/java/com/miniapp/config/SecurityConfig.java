@@ -27,7 +27,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**", "/test/**", "/swagger-ui/**", "/v3/api-docs/**", "/doc.html", "/product/**").permitAll()
+                .requestMatchers("/auth/login", "/auth/register", "/auth/wechat/login", "/auth/wechat/phone/login", "/auth/wechat/verify/phone", "/test/**", "/product/**", "/swagger-ui/**", "/v3/api-docs/**", "/doc.html").permitAll()
                 .anyRequest().authenticated()
             );
 
