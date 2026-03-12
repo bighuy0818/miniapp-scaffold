@@ -37,6 +37,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/webjars/**",
                         "/auth/**",
                         "/test/**",
+                        "/product/**",
                         "/uploads/**",
                         "/error"
                 );

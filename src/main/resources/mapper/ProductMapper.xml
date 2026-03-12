@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.miniapp.mapper.ProductMapper">
+
+    <resultMap id="BaseResultMap" type="com.miniapp.entity.Product">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="brand_id" property="brandId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="main_image" property="mainImage"/>
+        <result column="images" property="images"/>
+        <result column="price" property="price"/>
+        <result column="stock" property="stock"/>
+        <result column="sale_count" property="saleCount"/>
+        <result column="unit" property="unit"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT * FROM product
+        WHERE deleted = 0 AND status = 1
+        <if test="categoryId != null">AND category_id = #{categoryId}</if>
+        <if test="brandId != null">AND brand_id = #{brandId}</if>
+        <if test="keyword != null and keyword != ''">AND name LIKE CONCAT('%', #{keyword}, '%')</if>
+        ORDER BY sale_count DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectRecommend" resultMap="BaseResultMap">
+        SELECT * FROM product
+        WHERE deleted = 0 AND status = 1
+        ORDER BY sale_count DESC
+        LIMIT 10
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM product
+        WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product (name, brand_id, category_id, main_image, images, price, stock, sale_count, unit, description, status, deleted, create_time, update_time)
+        VALUES (#{name}, #{brandId}, #{categoryId}, #{mainImage}, #{images}, #{price}, #{stock}, #{saleCount}, #{unit}, #{description}, #{status}, #{deleted}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update">
+        UPDATE product
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="brandId != null">brand_id = #{brandId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="mainImage != null">main_image = #{mainImage},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="saleCount != null">sale_count = #{saleCount},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStock">
+        UPDATE product SET stock = #{stock}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="deleteById">
+        UPDATE product SET deleted = 1, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
